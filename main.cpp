@@ -141,23 +141,18 @@ float calculateAverage(int *arr, int size) {
 
 //problem 10
 int main() {
-   int arr[] = {1, 2, 3, 4, 5};
-   int size = 5;
+   int arr[] = {10, 20, 30, 40, 50};
+   int n = sizeof(arr)/sizeof(arr[0]);
 
-   int *startptr = arr;
-   int *endptr = arr + size - 1;
-
-   while (startptr < endptr) {
-      int temp = *startptr;
-      *startptr = *endptr;
-      *endptr = temp;
-      startptr++;
-      endptr--;
+   for(int* startptr = arr, *endptr = arr + n - 1; startptr < endptr; startptr++, endptr--) {
+      *startptr = *startptr + *endptr;
+      *endptr = *startptr - *endptr;
+      *startptr = *startptr - *endptr;
    }
 
-   for (int i = 0; i < size; i++) {
+   for(int i = 0; i < n; i++)
       cout << arr[i] << " ";
-   }
    cout << endl;
+   return 0;
 }
 
